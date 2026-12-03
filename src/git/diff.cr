@@ -268,8 +268,13 @@ module Git
 
     def to_s
       buf = LibGit::Buf.new
-      nerr(LibGit.patch_to_buf(pointerof(buf), @value))
-      String.new(buf.ptr)
+
+      begin
+        nerr(LibGit.patch_to_buf(pointerof(buf), @value))
+        String.new(buf.ptr, buf.size)
+      ensure
+        LibGit.buf_free(pointerof(buf))
+      end
     end
 
     def finalize
