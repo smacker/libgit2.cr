@@ -1,6 +1,32 @@
 require "./spec_helper"
 
 describe Git::OdbObject do
+  describe "#type" do
+    it "reports the type of a blob" do
+      repo = FixtureRepo.empty(true)
+      oid = Git::Blob.from_buffer(repo, "file content\n")
+
+      Git::Blob.lookup(repo, oid).read_raw.type.should eq(Git::OType::BLOB)
+    end
+
+    it "reports the type of a tree" do
+      repo = FixtureRepo.empty(true)
+      oid = Git::TreeBuilder.new(repo).write
+
+      repo.lookup_tree(oid).read_raw.type.should eq(Git::OType::TREE)
+    end
+
+    it "reports the type of a commit" do
+      repo = FixtureRepo.empty(true)
+      tree = repo.lookup_tree(Git::TreeBuilder.new(repo).write)
+      person = Git::Signature.new("Writer", "writer@example.com", Time.utc(2020, 1, 2))
+      data = Git::CommitData.new("Commit message\n", [] of Git::Commit, tree, person, person)
+      oid = Git::Commit.create(repo, data)
+
+      repo.lookup_commit(oid).read_raw.type.should eq(Git::OType::COMMIT)
+    end
+  end
+
   describe "#data" do
     {
       {"ASCII text", "plain text\n"},

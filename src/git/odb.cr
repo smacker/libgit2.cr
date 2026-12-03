@@ -19,7 +19,7 @@ module Git
     end
 
     def type
-      LibGit.git_odb_object_type(@value)
+      LibGit.odb_object_type(@value)
     end
 
     def oid
