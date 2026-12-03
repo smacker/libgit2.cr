@@ -85,7 +85,7 @@ module Git
     end
 
     def self.from_buffer(repo : Repo, data : String)
-      nerr(LibGit.blob_create_frombuffer(out oid, repo, data, data.size))
+      nerr(LibGit.blob_create_frombuffer(out oid, repo, data, data.bytesize))
       Oid.new(oid)
     end
 
