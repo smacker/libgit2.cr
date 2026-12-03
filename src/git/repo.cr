@@ -19,7 +19,7 @@ module Git
     
     def self.init_at(path, is_bare = false)
       path = File.expand_path(path)
-      LibGit.repository_init(out repo, path, is_bare ? 1 : 0)
+      nerr(LibGit.repository_init(out repo, path, is_bare ? 1 : 0))
       new(repo, path)
     end
 
