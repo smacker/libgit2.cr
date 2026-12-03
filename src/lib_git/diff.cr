@@ -142,7 +142,7 @@ lib LibGit
   type Patch = Void*
   fun patch_from_blobs = git_patch_from_blobs(out : Patch*, old_blob : Blob, old_as_path : LibC::Char*, new_blob : Blob, new_as_path : LibC::Char*, opts : DiffOptions*) : LibC::Int
   fun patch_from_blob_and_buffer = git_patch_from_blob_and_buffer(out : Patch*, old_blob : Blob, old_as_path : LibC::Char*, buffer : LibC::Char*, buffer_len : LibC::SizeT, buffer_as_path : LibC::Char*, opts : DiffOptions*) : LibC::Int
-  fun patch_from_buffers = git_patch_from_buffers(out : Patch*, old_buffer : Void*, old_len : LibC::SizeT, old_as_path : LibC::Char*, new_buffer : LibC::Char*, new_len : LibC::SizeT, new_as_path : LibC::Char*, opts : DiffOptions*) : LibC::Int
+  fun patch_from_buffers = git_patch_from_buffers(out : Patch*, old_buffer : Void*, old_len : LibC::SizeT, old_as_path : LibC::Char*, new_buffer : Void*, new_len : LibC::SizeT, new_as_path : LibC::Char*, opts : DiffOptions*) : LibC::Int
   fun patch_free = git_patch_free(patch : Patch)
   fun patch_get_delta = git_patch_get_delta(patch : Patch) : DiffDelta*
   fun patch_num_hunks = git_patch_num_hunks(patch : Patch) : LibC::SizeT
