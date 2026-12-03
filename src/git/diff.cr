@@ -254,6 +254,23 @@ module Git
   class Patch < C_Pointer
     @value : LibGit::Patch
 
+    # Creates a line-by-line patch from two strings without a repository.
+    def self.from_strings(previous : String, current : String) : self
+      nerr(LibGit.patch_from_buffers(
+        out patch,
+        previous.to_unsafe.as(Void*), previous.bytesize, nil,
+        current.to_unsafe, current.bytesize, nil,
+        nil
+      ))
+
+      new(patch, previous, current)
+    end
+
+    # Stores the source strings referenced by the native patch.
+    protected def initialize(value : LibGit::Patch, @old_content : String? = nil, @new_content : String? = nil)
+      super(value)
+    end
+
     def hunks
       num = LibGit.patch_num_hunks(@value)
       num.times do |i|
