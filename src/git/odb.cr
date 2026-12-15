@@ -11,7 +11,7 @@ module Git
     @value : LibGit::OdbObject
 
     def data
-      String.new(LibGit.odb_object_data(@value).as(Pointer(UInt8)))
+      String.new(LibGit.odb_object_data(@value).as(Pointer(UInt8)), size)
     end
 
     def size
@@ -19,7 +19,7 @@ module Git
     end
 
     def type
-      LibGit.git_odb_object_type(@value)
+      LibGit.odb_object_type(@value)
     end
 
     def oid

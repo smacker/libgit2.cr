@@ -56,8 +56,7 @@ module Git
         return
       end
 
-      # FIXME possible to figure out why err_last returns garbage
-      e = LibGit.err_last
+      e = LibGit.err_last.value
       raise NotFoundError.new(e.klass, msg) if code == LibGit::ErrorCode::NotFound
       raise Error.new(code, e.klass, msg)
     end
@@ -67,8 +66,7 @@ module Git
         return
       end
 
-      # FIXME possible to figure out why err_last returns garbage
-      e = LibGit.err_last
+      e = LibGit.err_last.value
       raise NotFoundError.new(e.klass, msg) if code == LibGit::ErrorCode::NotFound
       raise Error.new(code, e.klass, msg)
     end

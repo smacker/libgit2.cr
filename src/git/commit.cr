@@ -218,10 +218,15 @@ module Git
       end
 
       buf = LibGit::Buf.new
-      nerr(LibGit.commit_create_buffer(pointerof(buf), repo, author, committer, nil,
-        data.message, data.tree, data.parent_count, parents))
 
-      String.new(buf.ptr)
+      begin
+        nerr(LibGit.commit_create_buffer(pointerof(buf), repo, author, committer, nil,
+          data.message, data.tree, data.parent_count, parents))
+
+        String.new(buf.ptr, buf.size)
+      ensure
+        LibGit.buf_free(pointerof(buf))
+      end
     end
   end
 end

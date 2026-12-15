@@ -4,7 +4,7 @@ module Git
 
     def self.make_opts
       opts = uninitialized LibGit::DiffOptions
-      LibGit.diff_init_options(pointerof(opts), LibGit::DIFF_OPTIONS_VERSION)
+      nerr(LibGit.diff_init_options(pointerof(opts), LibGit::DIFF_OPTIONS_VERSION))
       opts.context_lines = 1
       opts.interhunk_lines = 1
 
@@ -13,13 +13,13 @@ module Git
 
     def self.tree_to_tree(a : Tree, b : Tree)
       opts = make_opts()
-      LibGit.diff_tree_to_tree(out diff, LibGit.tree_owner(a), a, b, pointerof(opts))
+      nerr(LibGit.diff_tree_to_tree(out diff, LibGit.tree_owner(a), a, b, pointerof(opts)))
       new(diff)
     end
 
     def self.tree_to_tree(a : Tree, b : Nil)
       opts = make_opts()
-      LibGit.diff_tree_to_tree(out diff, LibGit.tree_owner(a), a, nil, pointerof(opts))
+      nerr(LibGit.diff_tree_to_tree(out diff, LibGit.tree_owner(a), a, nil, pointerof(opts)))
       new(diff)
     end
 
@@ -268,8 +268,13 @@ module Git
 
     def to_s
       buf = LibGit::Buf.new
-      nerr(LibGit.patch_to_buf(pointerof(buf), @value))
-      String.new(buf.ptr)
+
+      begin
+        nerr(LibGit.patch_to_buf(pointerof(buf), @value))
+        String.new(buf.ptr, buf.size)
+      ensure
+        LibGit.buf_free(pointerof(buf))
+      end
     end
 
     def finalize
