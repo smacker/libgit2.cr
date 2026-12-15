@@ -238,7 +238,7 @@ module Git
     end
 
     def content
-      String.new(@value.value.content)
+      String.new(@value.value.content, @value.value.content_len)
     end
 
     def content_offset
