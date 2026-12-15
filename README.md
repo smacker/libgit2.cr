@@ -18,7 +18,21 @@ dependencies:
 require "git"
 ```
 
-TODO: Write usage instructions here
+Compare two strings without a repository or temporary files:
+
+```crystal
+patch = Git::Patch.from_strings("keep\nold\n", "keep\nnew\n")
+
+patch.hunks do |hunk|
+  hunk.lines do |line|
+    if line.context? || line.addition? || line.deletion?
+      print "#{line.origin.chr}#{line.content}"
+    end
+  end
+end
+```
+
+Strings are compared line by line using libgit2's default options.
 
 ## STATUS
 
