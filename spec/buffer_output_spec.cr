@@ -1,9 +1,27 @@
 require "./spec_helper"
 
+private class BufferOutputPatch < Git::Patch
+  def self.build(previous : String, current : String) : self
+    status = LibGit.patch_from_buffers(
+      out patch,
+      previous.to_unsafe.as(Void*), previous.bytesize, nil,
+      current.to_unsafe.as(Void*), current.bytesize, nil,
+      nil
+    )
+    status.should eq(0)
+
+    new(patch, previous, current)
+  end
+
+  protected def initialize(patch : LibGit::Patch, @previous : String, @current : String)
+    super(patch)
+  end
+end
+
 describe Git::Patch do
   describe "#to_s" do
     it "returns independent copies of the patch text" do
-      patch = Git::Patch.from_strings("old\n", "new\n")
+      patch = BufferOutputPatch.build("old\n", "new\n")
       first = patch.to_s
       first.should contain("-old\n+new\n")
 
@@ -15,7 +33,7 @@ describe Git::Patch do
     end
 
     it "returns an empty string for an unchanged patch" do
-      patch = Git::Patch.from_strings("same\n", "same\n")
+      patch = BufferOutputPatch.build("same\n", "same\n")
 
       patch.to_s.should eq("")
     end
