@@ -1,4 +1,4 @@
-@[Link("git2")]
+@[Link("git2", pkg_config: "libgit2")]
 lib LibGit
   DIFF_OPTIONS_VERSION = 1
 

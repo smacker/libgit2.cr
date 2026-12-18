@@ -1,4 +1,4 @@
-@[Link("git2")]
+@[Link("git2", pkg_config: "libgit2")]
 lib LibGit
   enum ErrorCode
     Ok             =   0
