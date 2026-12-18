@@ -27,6 +27,15 @@ lib LibGit
     MergeConflict  = -24
     Passthrough    = -30
     Iterover       = -31
+    Retry          = -32
+    Mismatch       = -33
+    IndexDirty     = -34
+    ApplyFail      = -35
+    Owner          = -36
+    Timeout        = -37
+    Unchanged      = -38
+    NotSupported   = -39
+    ReadOnly       = -40
   end
 
   struct Error
