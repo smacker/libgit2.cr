@@ -1,4 +1,4 @@
-@[Link("git2")]
+@[Link("git2", pkg_config: "libgit2")]
 lib LibGit
   # Size (in bytes) of a raw/binary oid
   OID_RAWSZ = 20

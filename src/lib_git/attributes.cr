@@ -1,4 +1,4 @@
-@[Link("git2")]
+@[Link("git2", pkg_config: "libgit2")]
 lib LibGit
   # The attribute has been left unspecified
   AttrUnspecifiedT = 0_i64

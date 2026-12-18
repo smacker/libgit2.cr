@@ -1,4 +1,4 @@
-@[Link("git2")]
+@[Link("git2", pkg_config: "libgit2")]
 lib LibGit
   # crystal aliases
   alias Uint32T = LibC::UInt
