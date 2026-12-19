@@ -17,6 +17,7 @@ lib LibGit
     payload : Void*
     context_lines : Uint32T
     interhunk_lines : Uint32T
+    oid_type : LibC::Int
     id_abbrev : Uint16T
     max_size : OffT
     old_prefix : LibC::Char*
