@@ -42,8 +42,9 @@ jobs:
           apt-get install -y libgit2-dev
 
       - name: Check out source code
-        run: |
-          git clone https://github.com/smacker/libgit2.cr.git
+        uses: actions/checkout@v2
+        with:
+          path: libgit2.cr
 
       - name: Install submodules for testing
         run: |

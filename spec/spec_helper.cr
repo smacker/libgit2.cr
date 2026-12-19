@@ -9,14 +9,12 @@ module FixtureRepo
   # Create a new, empty repository.
   def self.empty(*args)
     path = mktmpdir("rugged-empty")
-    ensure_cleanup(path)
     Git::Repository.init_at(path, *args)
   end
 
   # Create a repository based on a rugged fixture repo.
   def self.from_rugged(name)
     path = mktmpdir("rugged-#{name}")
-    ensure_cleanup(path)
 
     FileUtils.cp_r(File.join(FixtureRepo::TEST_DIR, "rugged", "test", "fixtures", name, "."), path)
 
@@ -28,7 +26,6 @@ module FixtureRepo
   # Create a repository based on a libgit2 fixture repo.
   def self.from_libgit2(name, *args)
     path = mktmpdir("rugged-libgit2-#{name}")
-    ensure_cleanup(path)
 
     FileUtils.cp_r(File.join(FixtureRepo::LIBGIT2_FIXTURE_DIR, name, "."), path)
 
@@ -38,7 +35,11 @@ module FixtureRepo
   end
 
   def self.mktmpdir(name)
-    File.tempname("-#{name}")
+    # A non-bare git directory uses its parent as the work directory.
+    parent = File.tempname("-#{name}")
+    Dir.mkdir(parent)
+    ensure_cleanup(parent)
+    File.join(parent, name)
   end
 
   def self.ensure_cleanup(path)
@@ -55,7 +56,6 @@ module FixtureRepo
 
   def self.clone(repository)
     path = mktmpdir("rugged")
-    ensure_cleanup(path)
 
     `git clone --quiet -- #{repository.path} #{path}`
 

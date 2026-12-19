@@ -65,6 +65,7 @@ describe Git::Tree do
 
     tree.walk_trees do |root, entry|
       entry.type.should eq(Git::OType::TREE)
+      nil
     end
   end
 
@@ -73,6 +74,7 @@ describe Git::Tree do
 
     tree.walk_blobs do |root, entry|
       entry.type.should eq(Git::OType::BLOB)
+      nil
     end
   end
 
